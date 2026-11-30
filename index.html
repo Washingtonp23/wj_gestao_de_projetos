@@ -1,410 +1,54 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WJ Gestão de Projetos</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#eef1f5;--sf:#fff;--sb:#fff;--tx:#17202e;--mu:#5b6779;--bd:#d6dce5;--ac:#1f4fd8;--ac-t:#fff;--ok:#1a8a4a;--wa:#b7791f;--er:#c53030;--gr:#8a94a3;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#130b26;--sf:#1d1238;--tx:#eee9fb;--mu:#ab9fcb;--bd:#34265c;--ac:#a58bfa;--ac-t:#160b2e;--ok:#5fd39a;--wa:#f2b84b;--er:#ff7b92;--gr:#8d82b3;--sb:#0e0720;--bgi:radial-gradient(800px 500px at 85% -10%,rgba(124,58,237,.28),transparent 65%);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#130b26;--sf:#1d1238;--tx:#eee9fb;--mu:#ab9fcb;--bd:#34265c;--ac:#a58bfa;--ac-t:#160b2e;--ok:#5fd39a;--wa:#f2b84b;--er:#ff7b92;--gr:#8d82b3;--sb:#0e0720;--bgi:radial-gradient(800px 500px at 85% -10%,rgba(124,58,237,.28),transparent 65%);color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-body{background-image:var(--bgi,none);background-attachment:fixed}
-.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
-aside{background:var(--sb);border-right:1px solid var(--bd);padding:18px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:42px;height:42px;flex:none;border-radius:12px;background:linear-gradient(135deg,#6d28d9,#c4b5fd);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;letter-spacing:-.5px;box-shadow:0 4px 14px rgba(124,58,237,.45)}
-h1{font-size:15px;margin:0;font-weight:600;line-height:1.25}
-nav{display:flex;flex-direction:column;gap:2px}
-nav button{background:none;border:0;color:var(--mu);padding:9px 12px;border-radius:8px;font:inherit;cursor:pointer;text-align:left}
-nav button:hover{background:var(--bg)}
-nav button.on{background:var(--ac);color:var(--ac-t);font-weight:500}
-.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
-main{width:100%;max-width:1100px;padding:24px;margin:0 auto;min-width:0}
-@media (max-width:760px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}nav{flex-direction:row;flex-wrap:wrap}.side-foot{margin:0;flex-direction:row;flex-wrap:wrap}}
-h2{font-size:20px;margin:0 0 4px}
-.sub{color:var(--mu);margin:0 0 16px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
-.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px 14px}
-.kpi b{display:block;font-size:24px;font-weight:600}
-.kpi span{color:var(--mu);font-size:13px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-input,select,button{font:inherit;color:var(--tx)}
-input,select{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:7px 10px;min-width:0}
-button{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:7px 12px;cursor:pointer}
-button.pri{background:var(--ac);color:var(--ac-t);border-color:var(--ac)}
-button.sm{padding:3px 8px;font-size:13px}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px}
-.card:hover{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
-.card h3{margin:0;font-size:16px}
-.meta{color:var(--mu);font-size:13px}
-.sem{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
-.sem i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.verde i{background:var(--ok)}.amarelo i{background:var(--wa)}.vermelho i{background:var(--er)}.cinza i{background:var(--gr)}
-.prog{height:6px;background:var(--bd);border-radius:3px;overflow:hidden}
-.prog div{height:100%;background:var(--ac)}
-.panel{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:14px;margin-bottom:16px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin:16px 0 12px}
-.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mu)}
-.tabs button.on{color:var(--tx);border-color:var(--ac)}
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
-th{color:var(--mu);font-weight:500}
-td.w{white-space:normal;min-width:180px}
-.tag{padding:2px 8px;border-radius:10px;border:1px solid var(--bd);font-size:12px}
-.alert{padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}
-.alert:last-child{border:0}
-.empty{color:var(--mu);padding:16px 0}
-dialog{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:18px;width:min(440px,92vw)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-dialog h3{margin:0 0 12px}
-dialog label{display:block;margin-bottom:10px;font-size:13px;color:var(--mu)}
-dialog input,dialog select{display:block;width:100%;margin-top:3px;color:var(--tx)}
-.row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-.tabs{overflow-x:auto}.tabs button{white-space:nowrap}
-.kan{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.col{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px;min-height:120px}
-.col h4{margin:0 0 8px;font-size:13px;color:var(--mu);font-weight:500}
-.kc{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:8px;margin-bottom:8px;font-size:13px}
-.gantt{display:grid;grid-template-columns:170px 1fr;gap:8px 10px;align-items:center;font-size:13px}
-.gt{position:relative;height:18px;background:var(--bg);border-radius:4px}
-.gt i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--ac);opacity:.5}
-.gt i b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ac);display:block}
-.gt.cr i{outline:2px solid var(--wa)}
-.gt u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--er);text-decoration:none}
-.dist{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0}
-.dist span{display:block}
-.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mu)}
-.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-.seg{display:inline-flex;border:1px solid var(--bd);border-radius:6px;overflow:hidden}
-.seg button{border:0;border-radius:0}
-.seg button.on{background:var(--ac);color:var(--ac-t)}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGP | Sistema de Gestão de Projetos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside>
-  <div class="brand"><div class="logo" aria-hidden="true">WJ</div><h1>WJ Gestão de Projetos</h1></div>
-  <nav id="nav"></nav>
-  <div class="side-foot">
-    <button onclick="tema()">Alternar tema</button>
-  </div>
-</aside>
-<main id="app"></main>
-</div>
-<dialog id="dlg"></dialog>
 
-<script>
-const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const uid=()=>Math.random().toString(36).slice(2,8);
-const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
-const HOJE=iso(0);
-const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const fd=s=>s?s.split('-').reverse().join('/'):'—';
+    <header>
+        <div class="brand">
+            <div class="brand-badge">SGP</div>
+            <span>Sistema de Gestão de Projetos</span>
+        </div>
 
-function seed(){
-  return {
-    tipos:['Desenvolvimento','Infraestrutura','Marketing'],
-    pessoas:[
-      {id:'p1',nome:'Ana Souza',papel:'Gerente de Projetos',custo:120},
-      {id:'p2',nome:'Bruno Lima',papel:'Membro da Equipe',custo:85},
-      {id:'p3',nome:'Carla Dias',papel:'Membro da Equipe',custo:80},
-      {id:'p4',nome:'Diego Rocha',papel:'Sponsor / Stakeholder',custo:0}
-    ],
-    projetos:[
-      {id:'j1',nome:'Portal do Cliente',cliente:'Rede Atlântico',tipo:'Desenvolvimento',inicio:iso(-40),fim:iso(30),valor:180000,
-       tarefas:[
-        {id:'t1',nome:'Levantar requisitos',resp:'p1',inicio:iso(-40),fim:iso(-28),hEst:40,hGas:44,prog:100,pred:''},
-        {id:'t2',nome:'Modelar banco de dados',resp:'p2',inicio:iso(-27),fim:iso(-12),hEst:60,hGas:55,prog:100,pred:'t1'},
-        {id:'t3',nome:'Construir API',resp:'p2',inicio:iso(-11),fim:iso(-2),hEst:120,hGas:80,prog:60,pred:'t2'},
-        {id:'t4',nome:'Construir telas',resp:'p3',inicio:iso(-5),fim:iso(14),hEst:100,hGas:20,prog:20,pred:'t2'},
-        {id:'t5',nome:'Testes e homologação',resp:'p3',inicio:iso(15),fim:iso(28),hEst:50,hGas:0,prog:0,pred:'t3'}],
-       riscos:[{id:'r1',desc:'Atraso na entrega da API de pagamentos do parceiro',prob:'Alta',imp:'Alta',status:'Aberto',acao:'Usar ambiente simulado até a liberação'}],
-       marcos:[{id:'m1',nome:'Aprovação do escopo',data:iso(-28),status:'Validado'},{id:'m2',nome:'Entrega da versão beta',data:iso(14),status:'Pendente'}],
-       mudancas:[{id:'c1',titulo:'Incluir módulo de relatórios no portal',solic:'p4',data:iso(-6),impPrazo:7,impCusto:12000,status:'Pendente'}],
-       docs:[{id:'d1',nome:'Termo de abertura do projeto',tipo:'Escopo',versao:'1.2',link:'',data:iso(-38)}]},
-      {id:'j2',nome:'Migração de Servidores',cliente:'Interno (TI)',tipo:'Infraestrutura',inicio:iso(-20),fim:iso(40),valor:75000,
-       tarefas:[
-        {id:'t6',nome:'Inventariar servidores',resp:'p2',inicio:iso(-20),fim:iso(-8),hEst:30,hGas:28,prog:100,pred:''},
-        {id:'t7',nome:'Migrar ambiente de testes',resp:'p3',inicio:iso(-7),fim:iso(10),hEst:60,hGas:30,prog:55,pred:'t6'}],
-       riscos:[],marcos:[{id:'m3',nome:'Janela de migração aprovada',data:iso(20),status:'Pendente'}]}
-    ]
-  };
-}
-let S=(()=>{try{const r=localStorage.getItem('gp-v1');if(r)return JSON.parse(r)}catch(e){}return seed()})();
-function norm(){S.projetos.forEach(p=>{p.mudancas=p.mudancas||[];p.docs=p.docs||[]});S.pessoas.forEach(x=>{x.custo=x.custo==null?0:x.custo})}
-norm();
-const save=()=>{try{localStorage.setItem('gp-v1',JSON.stringify(S))}catch(e){}};
-let V={tela:'painel',pid:null,tab:'tarefas',q:'',fs:'',ft:'',fr:'',fts:'',vis:'lista'};
+        <div class="header-controls">
+            <button id="themeToggle" class="btn btn-sm" onclick="toggleTheme()" title="Alternar Tema">
+                🌙 Tema Escuro
+            </button>
 
-/* ---------- regras ---------- */
-const pessoa=id=>(S.pessoas.find(p=>p.id===id)||{}).nome||'—';
-const pct=p=>p.tarefas.length?Math.round(p.tarefas.reduce((a,t)=>a+Number(t.prog),0)/p.tarefas.length):0;
-function saude(p){
-  const pc=pct(p);
-  if(!p.tarefas.length)return ['cinza','Sem tarefas'];
-  if(pc>=100)return ['verde','Concluído'];
-  if(p.fim<HOJE)return ['vermelho','Atrasado'];
-  const a=new Date(p.inicio).getTime(),b=new Date(p.fim).getTime(),n=Date.now();
-  const el=Math.max(0,Math.min(1,(n-a)/Math.max(1,b-a)))*100;
-  const gap=el-pc;
-  return gap>25?['vermelho','Em risco']:gap>10?['amarelo','Atenção']:['verde','No prazo'];
-}
-function stTarefa(p,t){
-  if(t.prog>=100)return 'Concluída';
-  if(t.fim<HOJE)return 'Atrasada';
-  const pr=p.tarefas.find(x=>x.id===t.pred);
-  if(pr&&pr.prog<100&&Number(t.prog)===0)return 'Bloqueada';
-  return t.prog>0?'Em andamento':'Não iniciada';
-}
-const sem=(c,l)=>`<span class="sem ${c}"><i></i>${l}</span>`;
-const proj=()=>S.projetos.find(p=>p.id===V.pid);
+            <button class="btn btn-sm" onclick="resetDatabase()" title="Restaurar dados iniciais">
+                ↻ Resetar Dados
+            </button>
+        </div>
+    </header>
 
-/* ---------- formulário genérico ---------- */
-function form(titulo,campos,v,cb){
-  const d=$('#dlg');
-  d.innerHTML='<form><h3>'+esc(titulo)+'</h3>'+campos.map(f=>{
-    const val=v[f.k]==null?'':v[f.k];
-    const ctl=f.o?'<select name="'+f.k+'">'+f.o.map(o=>{const a=Array.isArray(o)?o:[o,o];return '<option value="'+esc(a[0])+'"'+(String(val)===String(a[0])?' selected':'')+'>'+esc(a[1])+'</option>'}).join('')+'</select>'
-      :'<input name="'+f.k+'" type="'+(f.t||'text')+'" value="'+esc(val)+'"'+(f.r?' required':'')+(f.t==='number'?' min="0" step="any"':'')+'>';
-    return '<label>'+f.l+ctl+'</label>';
-  }).join('')+'<div class="row"><button type="button" id="cx">Cancelar</button><button class="pri">Salvar</button></div></form>';
-  d.querySelector('#cx').onclick=()=>d.close();
-  d.querySelector('form').onsubmit=e=>{e.preventDefault();const o={};new FormData(e.target).forEach((x,k)=>o[k]=x);cb(o);d.close();save();render()};
-  d.showModal();
-}
+    <main class="container">
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="projetos" onclick="switchTab('projetos')">📊 Projetos & Painel</button>
+            <button class="tab-btn" data-tab="tarefas" onclick="switchTab('tarefas')">✅ Tarefas & Marcos</button>
+            <button class="tab-btn" data-tab="riscos" onclick="switchTab('riscos')">⚠️ Riscos</button>
+            <button class="tab-btn" data-tab="cadastros" onclick="switchTab('cadastros')">👥 Cadastros Base</button>
+        </nav>
 
-/* ---------- ações ---------- */
-function novoProjeto(id){
-  const p=id?S.projetos.find(x=>x.id===id):{};
-  form(id?'Editar projeto':'Cadastrar projeto',[
-    {k:'nome',l:'Nome do projeto',r:1},{k:'cliente',l:'Cliente / área envolvida'},
-    {k:'tipo',l:'Tipo de projeto',o:S.tipos},{k:'inicio',l:'Data de início',t:'date',r:1},
-    {k:'fim',l:'Data de fim',t:'date',r:1},{k:'valor',l:'Valor (R$)',t:'number'}],
-    Object.assign({tipo:S.tipos[0],inicio:HOJE,fim:iso(30),valor:0},p),o=>{
-      if(o.fim<o.inicio){alert('A data de fim deve ser depois da data de início.');return}
-      o.valor=Number(o.valor||0);
-      if(id)Object.assign(p,o);else S.projetos.push(Object.assign({id:uid(),tarefas:[],riscos:[],marcos:[],mudancas:[],docs:[]},o));
-    });
-}
-function excluirProjeto(id){if(confirm('Excluir este projeto e todos os seus dados?')){S.projetos=S.projetos.filter(p=>p.id!==id);V.tela='projetos';save();render()}}
-function abrir(id){V.pid=id;V.tela='detalhe';V.tab='tarefas';render()}
-function tarefa(id){
-  const p=proj(),t=id?p.tarefas.find(x=>x.id===id):{};
-  form(id?'Editar tarefa':'Nova tarefa',[
-    {k:'nome',l:'Tarefa',r:1},{k:'resp',l:'Responsável',o:S.pessoas.map(x=>[x.id,x.nome])},
-    {k:'inicio',l:'Início',t:'date',r:1},{k:'fim',l:'Fim',t:'date',r:1},
-    {k:'hEst',l:'Horas estimadas',t:'number'},{k:'hGas',l:'Horas gastas',t:'number'},
-    {k:'prog',l:'Progresso (%)',t:'number'},
-    {k:'pred',l:'Predecessora',o:[['','Nenhuma']].concat(p.tarefas.filter(x=>x.id!==id).map(x=>[x.id,x.nome]))}],
-    Object.assign({resp:S.pessoas[0].id,inicio:p.inicio,fim:p.fim,hEst:0,hGas:0,prog:0,pred:''},t),o=>{
-      o.prog=Math.max(0,Math.min(100,Number(o.prog||0)));o.hEst=Number(o.hEst||0);o.hGas=Number(o.hGas||0);
-      if(id)Object.assign(t,o);else p.tarefas.push(Object.assign({id:uid()},o));
-    });
-}
-function apagar(lista,id){const p=proj();p[lista]=p[lista].filter(x=>x.id!==id);if(lista==='tarefas')p.tarefas.forEach(t=>{if(t.pred===id)t.pred=''});save();render()}
-function risco(id){
-  const p=proj(),r=id?p.riscos.find(x=>x.id===id):{};
-  const nv=['Baixa','Média','Alta'];
-  form(id?'Editar risco':'Registrar risco',[
-    {k:'desc',l:'Descrição do risco ou impedimento',r:1},{k:'prob',l:'Probabilidade',o:nv},{k:'imp',l:'Impacto',o:nv},
-    {k:'status',l:'Situação',o:['Aberto','Mitigado','Ocorrido']},{k:'acao',l:'Ação de resposta'}],
-    Object.assign({prob:'Média',imp:'Média',status:'Aberto'},r),o=>{if(id)Object.assign(r,o);else p.riscos.push(Object.assign({id:uid()},o))});
-}
-function marco(id){
-  const p=proj(),m=id?p.marcos.find(x=>x.id===id):{};
-  form(id?'Editar marco':'Registrar marco ou entrega',[
-    {k:'nome',l:'Marco ou entrega',r:1},{k:'data',l:'Data prevista',t:'date',r:1},{k:'status',l:'Validação e aceite',o:['Pendente','Validado','Rejeitado']}],
-    Object.assign({data:HOJE,status:'Pendente'},m),o=>{if(id)Object.assign(m,o);else p.marcos.push(Object.assign({id:uid()},o))});
-}
-function novaPessoa(id){
-  const x=id?S.pessoas.find(a=>a.id===id):{};
-  form(id?'Editar pessoa':'Cadastrar pessoa',[{k:'nome',l:'Nome',r:1},{k:'papel',l:'Papel',o:['Gerente de Projetos','Membro da Equipe','Sponsor / Stakeholder','PMO / Coordenador','Administrador do Sistema']},{k:'custo',l:'Custo por hora (R$)',t:'number'}],Object.assign({papel:'Membro da Equipe',custo:0},x),o=>{o.custo=Number(o.custo||0);if(id)Object.assign(x,o);else S.pessoas.push(Object.assign({id:uid()},o))});
-}
-function resetar(){if(confirm('Voltar aos dados de exemplo?')){S=seed();save();V.tela='painel';render()}}
-function tema(){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'}
+        <section id="appView"></section>
+    </main>
 
-/* ---------- telas ---------- */
-function cardProj(p){
-  const [c,l]=saude(p),pc=pct(p);
-  return '<div class="card" tabindex="0" onclick="abrir(\''+p.id+'\')" onkeydown="if(event.key===\'Enter\')abrir(\''+p.id+'\')">'
-   +'<h3>'+esc(p.nome)+'</h3><div class="meta">'+esc(p.cliente)+' • '+esc(p.tipo)+'</div>'
-   +'<div>'+sem(c,l)+'</div><div class="prog"><div style="width:'+pc+'%"></div></div>'
-   +'<div class="meta">'+pc+'% concluído • '+fd(p.inicio)+' a '+fd(p.fim)+' • '+brl(p.valor)+'</div></div>';
-}
-function painel(){
-  const P=S.projetos,T=[];P.forEach(p=>p.tarefas.forEach(t=>T.push([p,t])));
-  const atras=T.filter(([p,t])=>stTarefa(p,t)==='Atrasada');
-  const riscos=[];P.forEach(p=>p.riscos.forEach(r=>{if(r.status==='Aberto'&&(r.prob==='Alta'||r.imp==='Alta'))riscos.push([p,r])}));
-  const mp=[];P.forEach(p=>p.marcos.forEach(m=>{if(m.status==='Pendente'&&m.data<HOJE)mp.push([p,m])}));
-  const al=atras.map(([p,t])=>'<div class="alert">Tarefa atrasada: <b>'+esc(t.nome)+'</b> ('+esc(p.nome)+'), responsável '+esc(pessoa(t.resp))+', prazo '+fd(t.fim)+'</div>')
-   .concat(riscos.map(([p,r])=>'<div class="alert">Risco alto em aberto: <b>'+esc(r.desc)+'</b> ('+esc(p.nome)+')</div>'))
-   .concat(mp.map(([p,m])=>'<div class="alert">Marco vencido sem validação: <b>'+esc(m.nome)+'</b> ('+esc(p.nome)+')</div>'));
-  return '<h2>Painel do portfólio</h2><p class="sub">Visão consolidada de todos os projetos.</p>'
-   +'<div class="kpis"><div class="kpi"><b>'+P.length+'</b><span>Projetos</span></div>'
-   +'<div class="kpi"><b>'+P.filter(p=>['vermelho','amarelo'].includes(saude(p)[0])).length+'</b><span>Em atenção ou risco</span></div>'
-   +'<div class="kpi"><b>'+atras.length+'</b><span>Tarefas atrasadas</span></div>'
-   +'<div class="kpi"><b>'+riscos.length+'</b><span>Riscos altos abertos</span></div>'
-   +'<div class="kpi"><b>'+brl(P.reduce((a,p)=>a+p.valor,0))+'</b><span>Valor do portfólio</span></div></div>'
-   +distTarefas()+'<div class="panel"><b>Alertas</b>'+(al.length?al.join(''):'<div class="empty">Nenhum alerta no momento.</div>')+'</div>'
-   +'<div class="grid">'+P.map(cardProj).join('')+'</div>';
-}
-function projetos(){
-  const q=V.q.toLowerCase();
-  const L=S.projetos.filter(p=>(!q||(p.nome+p.cliente).toLowerCase().includes(q))&&(!V.ft||p.tipo===V.ft)&&(!V.fs||saude(p)[1]===V.fs));
-  const sts=['No prazo','Atenção','Em risco','Atrasado','Concluído','Sem tarefas'];
-  return '<h2>Projetos</h2><p class="sub">Busque e filtre por texto, tipo e situação.</p>'
-   +'<div class="bar"><input id="q" placeholder="Buscar projeto ou cliente" value="'+esc(V.q)+'" oninput="V.q=this.value;refil()">'
-   +'<select onchange="V.ft=this.value;render()"><option value="">Todos os tipos</option>'+S.tipos.map(t=>'<option'+(V.ft===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select>'
-   +'<select onchange="V.fs=this.value;render()"><option value="">Todas as situações</option>'+sts.map(t=>'<option'+(V.fs===t?' selected':'')+'>'+t+'</option>').join('')+'</select>'
-   +'<button class="pri" onclick="novoProjeto()">Cadastrar projeto</button></div>'
-   +'<div class="grid" id="lista">'+(L.length?L.map(cardProj).join(''):'<div class="empty">Nenhum projeto encontrado. Ajuste os filtros ou cadastre um projeto.</div>')+'</div>';
-}
-function refil(){const f=$('#q');const pos=f.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}
-function detalhe(){
-  const p=proj();if(!p){V.tela='projetos';return projetos()}
-  const [c,l]=saude(p),pc=pct(p);
-  const hE=p.tarefas.reduce((a,t)=>a+Number(t.hEst),0),hG=p.tarefas.reduce((a,t)=>a+Number(t.hGas),0);
-  let corpo='';
-  if(V.tab==='tarefas'){
-    const q=V.q.toLowerCase();
-    const L=p.tarefas.filter(t=>(!q||t.nome.toLowerCase().includes(q))&&(!V.fr||t.resp===V.fr)&&(!V.fts||stTarefa(p,t)===V.fts));
-    corpo='<div class="bar"><input id="q" placeholder="Buscar tarefa" value="'+esc(V.q)+'" oninput="V.q=this.value;refil()">'
-     +'<select onchange="V.fr=this.value;render()"><option value="">Todos os responsáveis</option>'+S.pessoas.map(x=>'<option value="'+x.id+'"'+(V.fr===x.id?' selected':'')+'>'+esc(x.nome)+'</option>').join('')+'</select>'
-     +'<select onchange="V.fts=this.value;render()"><option value="">Todos os status</option>'+['Não iniciada','Em andamento','Bloqueada','Atrasada','Concluída'].map(x=>'<option'+(V.fts===x?' selected':'')+'>'+x+'</option>').join('')+'</select>'
-     +'<span class="seg"><button class="'+(V.vis!=='quadro'?'on':'')+'" onclick="V.vis=\'lista\';render()">Lista</button><button class="'+(V.vis==='quadro'?'on':'')+'" onclick="V.vis=\'quadro\';render()">Quadro</button></span><button onclick="csv()">Exportar CSV</button><button class="pri" onclick="tarefa()">Nova tarefa</button></div>'
-     +(V.vis==='quadro'?quadro(p,L):L.length?'<div class="tw"><table><tr><th>Tarefa</th><th>Responsável</th><th>Prazo</th><th>Horas (gastas/est.)</th><th>Progresso</th><th>Predecessora</th><th>Status</th><th></th></tr>'
-     +L.map(t=>{const pr=p.tarefas.find(x=>x.id===t.pred);return '<tr><td>'+esc(t.nome)+'</td><td>'+esc(pessoa(t.resp))+'</td><td>'+fd(t.inicio)+' a '+fd(t.fim)+'</td><td>'+t.hGas+' / '+t.hEst+'</td>'
-       +'<td><input type="number" min="0" max="100" value="'+t.prog+'" style="width:70px" onchange="atualizar(\''+t.id+'\',this.value)"> %</td><td>'+(pr?esc(pr.nome):'—')+'</td><td><span class="tag">'+stTarefa(p,t)+'</span></td>'
-       +'<td><button class="sm" onclick="tarefa(\''+t.id+'\')">Editar</button> <button class="sm" onclick="apagar(\'tarefas\',\''+t.id+'\')">Excluir</button></td></tr>'}).join('')+'</table></div>'
-      :'<div class="empty">Nenhuma tarefa encontrada. Crie a primeira tarefa deste projeto.</div>');
-  }else if(V.tab==='riscos'){
-    corpo='<div class="bar"><button class="pri" onclick="risco()">Registrar risco</button></div>'
-     +(p.riscos.length?'<div class="tw"><table><tr><th>Descrição</th><th>Probabilidade</th><th>Impacto</th><th>Situação</th><th>Ação de resposta</th><th></th></tr>'
-     +p.riscos.map(r=>'<tr><td class="w">'+esc(r.desc)+'</td><td>'+r.prob+'</td><td>'+r.imp+'</td><td><span class="tag">'+r.status+'</span></td><td class="w">'+esc(r.acao)+'</td><td><button class="sm" onclick="risco(\''+r.id+'\')">Editar</button> <button class="sm" onclick="apagar(\'riscos\',\''+r.id+'\')">Excluir</button></td></tr>').join('')+'</table></div>'
-      :'<div class="empty">Nenhum risco registrado.</div>');
-  }else if(V.tab==='cron'){corpo=cronograma(p)
-  }else if(V.tab==='mud'){corpo=mudancas(p)
-  }else if(V.tab==='docs'){corpo=documentos(p)
-  }else if(V.tab==='custos'){corpo=custos(p)
-  }else{
-    corpo='<div class="bar"><button class="pri" onclick="marco()">Registrar marco</button></div>'
-     +(p.marcos.length?'<div class="tw"><table><tr><th>Marco ou entrega</th><th>Data</th><th>Validação</th><th></th></tr>'
-     +p.marcos.slice().sort((a,b)=>a.data<b.data?-1:1).map(m=>'<tr><td>'+esc(m.nome)+'</td><td>'+fd(m.data)+'</td><td><span class="tag">'+m.status+'</span></td><td><button class="sm" onclick="marco(\''+m.id+'\')">Editar</button> <button class="sm" onclick="apagar(\'marcos\',\''+m.id+'\')">Excluir</button></td></tr>').join('')+'</table></div>'
-      :'<div class="empty">Nenhum marco registrado.</div>');
-  }
-  const tabs=[['tarefas','Tarefas ('+p.tarefas.length+')'],['cron','Cronograma'],['riscos','Riscos ('+p.riscos.length+')'],['marcos','Marcos e entregas ('+p.marcos.length+')'],['mud','Mudanças ('+p.mudancas.length+')'],['custos','Custos e recursos'],['docs','Documentos ('+p.docs.length+')']];
-  return '<p><button class="sm" onclick="V.tela=\'projetos\';render()">Voltar aos projetos</button></p>'
-   +'<div class="panel"><h2>'+esc(p.nome)+'</h2><p class="sub">'+esc(p.cliente)+' • '+esc(p.tipo)+' • '+fd(p.inicio)+' a '+fd(p.fim)+' • '+brl(p.valor)+'</p>'
-   +'<div>'+sem(c,l)+'</div><div class="prog" style="margin:8px 0"><div style="width:'+pc+'%"></div></div>'
-   +'<div class="meta">'+pc+'% concluído • '+hG+' h gastas de '+hE+' h estimadas</div>'
-   +'<div class="row" style="justify-content:flex-start"><button onclick="novoProjeto(\''+p.id+'\')">Editar projeto</button><button onclick="excluirProjeto(\''+p.id+'\')">Excluir projeto</button></div></div>'
-   +'<div class="tabs">'+tabs.map(t=>'<button class="'+(V.tab===t[0]?'on':'')+'" onclick="V.tab=\''+t[0]+'\';V.q=\'\';render()">'+t[1]+'</button>').join('')+'</div>'+corpo;
-}
-function atualizar(id,v){const t=proj().tarefas.find(x=>x.id===id);t.prog=Math.max(0,Math.min(100,Number(v||0)));save();render()}
-function pessoas(){
-  return '<h2>Pessoas e permissões</h2><p class="sub">Equipe, sponsors e demais atores do sistema.</p>'
-   +'<div class="bar"><button class="pri" onclick="novaPessoa()">Cadastrar pessoa</button></div>'
-   +'<div class="tw"><table><tr><th>Nome</th><th>Papel</th><th>Custo/h</th><th>Tarefas abertas</th><th>Horas pendentes</th><th></th></tr>'
-   +S.pessoas.map(linhaPessoa).join('')+'</table></div>'
-   +'<p class="row" style="justify-content:flex-start"><button onclick="resetar()">Restaurar dados de exemplo</button><button onclick="tema()">Alternar tema claro e escuro</button></p>';
-}
-function rmPessoa(id){
-  if(S.projetos.some(p=>p.tarefas.some(t=>t.resp===id))){alert('Esta pessoa é responsável por tarefas. Reatribua as tarefas antes de excluir.');return}
-  S.pessoas=S.pessoas.filter(x=>x.id!==id);save();render();
-}
-const kpi=(v,l)=>'<div class="kpi"><b>'+v+'</b><span>'+l+'</span></div>';
-function linhaPessoa(x){
-  const ab=[];S.projetos.forEach(p=>p.tarefas.forEach(t=>{if(t.resp===x.id&&t.prog<100)ab.push(t)}));
-  const h=ab.reduce((a,t)=>a+Math.max(0,t.hEst-t.hGas),0);
-  return '<tr><td>'+esc(x.nome)+'</td><td>'+esc(x.papel)+'</td><td>'+brl(x.custo)+'</td><td>'+ab.length+'</td><td>'+h+' h'+(h>120?' <span class="tag">Sobrecarga</span>':'')+'</td><td><button class="sm" onclick="novaPessoa(\''+x.id+'\')">Editar</button> <button class="sm" onclick="rmPessoa(\''+x.id+'\')">Excluir</button></td></tr>';
-}
-function distTarefas(){
-  const c={'Concluída':0,'Em andamento':0,'Não iniciada':0,'Bloqueada':0,'Atrasada':0};
-  const k={'Concluída':'var(--ok)','Em andamento':'var(--ac)','Não iniciada':'var(--gr)','Bloqueada':'var(--wa)','Atrasada':'var(--er)'};
-  let n=0;S.projetos.forEach(p=>p.tarefas.forEach(t=>{c[stTarefa(p,t)]++;n++}));
-  if(!n)return '';
-  const ks=Object.keys(c);
-  return '<div class="panel"><b>Tarefas por status</b><div class="dist">'+ks.map(s=>'<span style="width:'+c[s]/n*100+'%;background:'+k[s]+'"></span>').join('')+'</div><div class="leg">'+ks.map(s=>'<span><i style="background:'+k[s]+'"></i>'+s+': '+c[s]+'</span>').join('')+'</div></div>';
-}
-function quadro(p,L){
-  const cols=['Não iniciada','Em andamento','Bloqueada','Atrasada','Concluída'];
-  return '<div class="kan">'+cols.map(c=>{const it=L.filter(t=>stTarefa(p,t)===c);
-    return '<div class="col"><h4>'+c+' ('+it.length+')</h4>'+it.map(t=>'<div class="kc"><b>'+esc(t.nome)+'</b><div class="meta">'+esc(pessoa(t.resp))+' • até '+fd(t.fim)+' • '+t.prog+'%</div><div style="margin-top:6px"><button class="sm" onclick="tarefa(\''+t.id+'\')">Editar</button>'+(t.prog<100?' <button class="sm" onclick="atualizar(\''+t.id+'\',100)">Concluir</button>':'')+'</div></div>').join('')+'</div>'}).join('')+'</div>';
-}
-function critico(p){
-  const dur=t=>Math.max(1,Math.round((new Date(t.fim)-new Date(t.inicio))/864e5)+1);
-  const tot=(t,n)=>{const pr=p.tarefas.find(x=>x.id===t.pred);return dur(t)+(pr&&n<50?tot(pr,n+1):0)};
-  let best=null,bv=0;p.tarefas.forEach(t=>{const v=tot(t,0);if(v>bv){bv=v;best=t}});
-  const ids=[];let c=best,n=0;
-  while(c&&n++<50){ids.push(c.id);const pid=c.pred;c=p.tarefas.find(x=>x.id===pid)}
-  return {ids:ids.reverse(),dias:bv};
-}
-function cronograma(p){
-  if(!p.tarefas.length)return '<div class="empty">Crie tarefas para montar o cronograma.</div>';
-  const a=new Date(p.inicio).getTime(),W=Math.max(1,new Date(p.fim).getTime()-a),cr=critico(p);
-  const pos=d=>Math.max(0,Math.min(100,(new Date(d).getTime()-a)/W*100));
-  const hj=pos(HOJE);
-  return '<p class="meta">Caminho crítico ('+cr.dias+' dias, contorno amarelo): '+cr.ids.map(i=>esc(p.tarefas.find(t=>t.id===i).nome)).join(' › ')+'. A linha vermelha marca hoje.</p><div class="gantt">'
-   +p.tarefas.slice().sort((x,y)=>x.inicio<y.inicio?-1:1).map(t=>{const l=pos(t.inicio),w=Math.max(1.5,pos(t.fim)-l);
-     return '<div>'+esc(t.nome)+'</div><div class="gt'+(cr.ids.includes(t.id)?' cr':'')+'"><i style="left:'+l+'%;width:'+w+'%"><b style="width:'+t.prog+'%"></b></i><u style="left:'+hj+'%"></u></div>'}).join('')+'</div>';
-}
-function mudanca(id){
-  const p=proj(),m=id?p.mudancas.find(x=>x.id===id):{};
-  form(id?'Editar solicitação':'Solicitar mudança de escopo',[
-    {k:'titulo',l:'Mudança solicitada',r:1},{k:'solic',l:'Solicitante',o:S.pessoas.map(x=>[x.id,x.nome])},
-    {k:'impPrazo',l:'Impacto no prazo (dias)',t:'number'},{k:'impCusto',l:'Impacto no custo (R$)',t:'number'},
-    {k:'status',l:'Decisão',o:['Pendente','Aprovada','Rejeitada']}],
-    Object.assign({solic:S.pessoas[0].id,impPrazo:0,impCusto:0,status:'Pendente'},m),o=>{
-      o.impPrazo=Number(o.impPrazo||0);o.impCusto=Number(o.impCusto||0);
-      let e=m;if(id)Object.assign(m,o);else{e=Object.assign({id:uid(),data:HOJE},o);p.mudancas.push(e)}
-      if(e.status==='Aprovada'&&!e.aplicada){const d=new Date(p.fim);d.setDate(d.getDate()+e.impPrazo);p.fim=d.toISOString().slice(0,10);p.valor+=e.impCusto;e.aplicada=true}
-    });
-}
-function mudancas(p){
-  return '<div class="bar"><button class="pri" onclick="mudanca()">Solicitar mudança</button></div>'+(p.mudancas.length?'<div class="tw"><table><tr><th>Mudança</th><th>Solicitante</th><th>Data</th><th>Prazo</th><th>Custo</th><th>Decisão</th><th></th></tr>'
-   +p.mudancas.map(m=>'<tr><td class="w">'+esc(m.titulo)+'</td><td>'+esc(pessoa(m.solic))+'</td><td>'+fd(m.data)+'</td><td>'+(m.impPrazo>0?'+':'')+m.impPrazo+' d</td><td>'+brl(m.impCusto)+'</td><td><span class="tag">'+m.status+(m.aplicada?' e aplicada':'')+'</span></td><td><button class="sm" onclick="mudanca(\''+m.id+'\')">Editar</button> <button class="sm" onclick="apagar(\'mudancas\',\''+m.id+'\')">Excluir</button></td></tr>').join('')+'</table></div>'
-   :'<div class="empty">Nenhuma mudança solicitada. Ao aprovar uma mudança, o prazo e o valor do projeto são ajustados.</div>');
-}
-function doc(id){
-  const p=proj(),d=id?p.docs.find(x=>x.id===id):{};
-  form(id?'Editar documento':'Adicionar documento',[{k:'nome',l:'Nome do documento',r:1},{k:'tipo',l:'Tipo',o:['Escopo','Contrato','Ata','Relatório','Outro']},{k:'versao',l:'Versão'},{k:'link',l:'Link (opcional)'}],
-    Object.assign({tipo:'Escopo',versao:'1.0'},d),o=>{o.data=HOJE;if(id)Object.assign(d,o);else p.docs.push(Object.assign({id:uid()},o))});
-}
-function documentos(p){
-  return '<div class="bar"><button class="pri" onclick="doc()">Adicionar documento</button></div>'+(p.docs.length?'<div class="tw"><table><tr><th>Documento</th><th>Tipo</th><th>Versão</th><th>Atualizado em</th><th></th></tr>'
-   +p.docs.map(d=>'<tr><td>'+(/^https?:\/\//.test(d.link||'')?'<a href="'+esc(d.link)+'" target="_blank" rel="noopener" style="color:var(--ac)">'+esc(d.nome)+'</a>':esc(d.nome))+'</td><td>'+d.tipo+'</td><td>v'+esc(d.versao)+'</td><td>'+fd(d.data)+'</td><td><button class="sm" onclick="doc(\''+d.id+'\')">Editar</button> <button class="sm" onclick="apagar(\'docs\',\''+d.id+'\')">Excluir</button></td></tr>').join('')+'</table></div>'
-   :'<div class="empty">Nenhum documento. Registre anexos e versões do projeto.</div>');
-}
-function custos(p){
-  const m={};p.tarefas.forEach(t=>{const r=m[t.resp]=m[t.resp]||{e:0,g:0};r.e+=Number(t.hEst);r.g+=Number(t.hGas)});
-  const ids=Object.keys(m),h=i=>(S.pessoas.find(x=>x.id===i)||{}).custo||0;
-  const ce=ids.reduce((a,i)=>a+m[i].e*h(i),0),cg=ids.reduce((a,i)=>a+m[i].g*h(i),0);
-  return '<div class="kpis">'+kpi(brl(p.valor),'Valor do projeto')+kpi(brl(ce),'Custo estimado')+kpi(brl(cg),'Custo realizado')+kpi(brl(p.valor-ce),'Margem estimada')+'</div>'
-   +(ids.length?'<div class="tw"><table><tr><th>Pessoa</th><th>Custo/h</th><th>Horas estimadas</th><th>Horas gastas</th><th>Custo estimado</th><th>Custo realizado</th></tr>'
-   +ids.map(i=>'<tr><td>'+esc(pessoa(i))+'</td><td>'+brl(h(i))+'</td><td>'+m[i].e+'</td><td>'+m[i].g+'</td><td>'+brl(m[i].e*h(i))+'</td><td>'+brl(m[i].g*h(i))+'</td></tr>').join('')+'</table></div>'
-   :'<div class="empty">Atribua tarefas com horas estimadas para ver a alocação de recursos.</div>');
-}
-function baixar(nome,txt,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=nome;document.body.appendChild(a);a.click();a.remove()}
-function csv(){
-  const p=proj();
-  const L=[['Tarefa','Responsável','Início','Fim','Horas estimadas','Horas gastas','Progresso (%)','Status']].concat(p.tarefas.map(t=>[t.nome,pessoa(t.resp),t.inicio,t.fim,t.hEst,t.hGas,t.prog,stTarefa(p,t)]));
-  baixar(p.nome+'-tarefas.csv','\ufeff'+L.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n'),'text/csv');
-}
-function render(){
-  const tela=V.tela==='detalhe'?'projetos':V.tela;
-  $('#nav').innerHTML=[['painel','Painel'],['projetos','Projetos'],['pessoas','Pessoas']].map(a=>'<button class="'+(tela===a[0]?'on':'')+'" onclick="V.tela=\''+a[0]+'\';V.q=\'\';render()">'+a[1]+'</button>').join('');
-  $('#app').innerHTML=({painel,projetos,detalhe,pessoas})[V.tela]();
-}
-render();
-</script>
+    <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle" style="font-size:1rem;">Título</h3>
+                <button class="btn btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
 </body>
 </html>
